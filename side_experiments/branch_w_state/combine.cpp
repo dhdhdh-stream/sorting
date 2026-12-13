@@ -50,6 +50,12 @@ int main(int argc, char* argv[]) {
 								  starting_num_scopes);
 	}
 
+	for (int s_index = 0; s_index < (int)solution_wrapper->solution->scopes.size(); s_index++) {
+		Scope* scope = solution_wrapper->solution->scopes[s_index];
+		scope->predict_explore_num_stabilize = 0;
+		scope->predict_existing_num_stabilize = 0;
+	}
+
 	solution_wrapper->save("saves/", output_file);
 
 	delete solution_wrapper;
