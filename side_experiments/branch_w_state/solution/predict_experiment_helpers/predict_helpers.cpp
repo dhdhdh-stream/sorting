@@ -24,13 +24,13 @@ const int NUM_EXPLORE = 1000;
 #endif /* MDEBUG */
 
 #if defined(MDEBUG) && MDEBUG
-const int NUM_LAST_TRACK = 4;
-const int MIN_NUM_LAST_TRACK = 2;
-const double LAST_BETTER_THAN_RATIO = 0.5;
+const int PREDICT_NUM_LAST_TRACK = 4;
+const int PREDICT_MIN_NUM_LAST_TRACK = 2;
+const double PREDICT_LAST_BETTER_THAN_RATIO = 0.5;
 #else
-const int NUM_LAST_TRACK = 20;
-const int MIN_NUM_LAST_TRACK = 10;
-const double LAST_BETTER_THAN_RATIO = 0.9;
+const int PREDICT_NUM_LAST_TRACK = 20;
+const int PREDICT_MIN_NUM_LAST_TRACK = 10;
+const double PREDICT_LAST_BETTER_THAN_RATIO = 0.9;
 #endif /* MDEBUG */
 
 bool PredictExperiment::predict_cycle() {
@@ -290,7 +290,7 @@ bool PredictExperiment::predict_cycle() {
 
 		bool is_success = false;
 		if (local_improvement > 0.0) {
-			if ((int)this->scope_context->predict_last_scores.size() >= MIN_NUM_LAST_TRACK) {
+			if ((int)this->scope_context->predict_last_scores.size() >= PREDICT_MIN_NUM_LAST_TRACK) {
 				int num_better_than = 0;
 				for (list<double>::iterator it = this->scope_context->predict_last_scores.begin();
 						it != this->scope_context->predict_last_scores.end(); it++) {
@@ -299,13 +299,13 @@ bool PredictExperiment::predict_cycle() {
 					}
 				}
 
-				double target_better_than = LAST_BETTER_THAN_RATIO * (double)this->scope_context->predict_last_scores.size();
+				double target_better_than = PREDICT_LAST_BETTER_THAN_RATIO * (double)this->scope_context->predict_last_scores.size();
 
 				if (num_better_than >= target_better_than) {
 					is_success = true;
 				}
 
-				if ((int)this->scope_context->predict_last_scores.size() >= NUM_LAST_TRACK) {
+				if ((int)this->scope_context->predict_last_scores.size() >= PREDICT_NUM_LAST_TRACK) {
 					this->scope_context->predict_last_scores.pop_front();
 				}
 				this->scope_context->predict_last_scores.push_back(global_improvement);

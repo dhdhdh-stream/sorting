@@ -169,9 +169,10 @@ void create_experiment(ScopeHistory* scope_history,
 		}
 
 		AbstractExperiment* new_experiment;
-		if (context_it->second.explore_node->parent->predict_explore_num_stabilize < NEW_SCOPE_NUM_STABILIZE
-				|| wrapper->solution->timestamp % 2 == 0) {
-			new_experiment = new ExploreExperiment(
+		uniform_int_distribution<int> predict_distribution(0, 1);
+		if (context_it->second.explore_node->parent->predict_explore_num_stabilize >= NEW_SCOPE_NUM_STABILIZE
+				&& predict_distribution(generator) == 0) {
+			new_experiment = new PredictExperiment(
 				wrapper,
 				wrapper->experiment_index,
 				context_it->second.explore_node->parent,
@@ -179,7 +180,7 @@ void create_experiment(ScopeHistory* scope_history,
 				context_it->second.explore_is_branch,
 				exit_next_node);
 		} else {
-			new_experiment = new PredictExperiment(
+			new_experiment = new ExploreExperiment(
 				wrapper,
 				wrapper->experiment_index,
 				context_it->second.explore_node->parent,
