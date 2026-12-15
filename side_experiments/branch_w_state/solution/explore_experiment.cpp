@@ -41,17 +41,8 @@ ExploreExperiment::ExploreExperiment(SolutionWrapper* wrapper,
 		}
 	}
 
-	uniform_int_distribution<int> minimize_misguess_distribution(0, 1);
-	if (minimize_misguess_distribution(generator) == 0) {
-		this->minimize_misguess = true;
-	} else {
-		this->minimize_misguess = false;
-	}
-
 	this->existing_score_network = NULL;
-	this->existing_misguess_network = NULL;
 	this->new_score_network = NULL;
-	this->new_misguess_network = NULL;
 
 	this->try_iter = 0;
 
@@ -119,22 +110,14 @@ ExploreExperiment::~ExploreExperiment() {
 	if (this->existing_score_network != NULL) {
 		delete this->existing_score_network;
 	}
-	if (this->existing_misguess_network != NULL) {
-		delete this->existing_misguess_network;
-	}
-
 	if (this->new_score_network != NULL) {
 		delete this->new_score_network;
-	}
-	if (this->new_misguess_network != NULL) {
-		delete this->new_misguess_network;
 	}
 }
 
 void ExploreExperiment::backprop(Eigen::VectorXf& state,
 								 vector<double>& obs,
-								 double target_val,
-								 double misguess) {
+								 double target_val) {
 	switch (this->state) {
 	case EXPLORE_EXPERIMENT_STATE_EXPLORE:
 	case EXPLORE_EXPERIMENT_STATE_TRAIN_NEW:
@@ -143,11 +126,6 @@ void ExploreExperiment::backprop(Eigen::VectorXf& state,
 											   obs);
 		double score_error = target_val - this->existing_score_network->output->acti_vals(0);
 		this->existing_score_network->backprop(score_error);
-
-		this->existing_misguess_network->activate(state,
-												  obs);
-		double misguess_error = misguess - this->existing_misguess_network->output->acti_vals(0);
-		this->existing_misguess_network->backprop(misguess_error);
 
 		break;
 	}
@@ -161,7 +139,6 @@ void ExploreExperiment::update() {
 		this->existing_score_network->epoch_iter++;
 		if (this->existing_score_network->epoch_iter >= UPDATE_EPOCH_SIZE) {
 			this->existing_score_network->update();
-			this->existing_misguess_network->update();
 
 			this->existing_score_network->epoch_iter = 0;
 		}

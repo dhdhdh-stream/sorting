@@ -35,15 +35,11 @@ const int EXPERIMENT_MAX_TRIES = 10;
 class ExploreExperimentHistory;
 class ExploreExperiment : public AbstractExperiment {
 public:
-	bool minimize_misguess;
-
-	std::vector<std::vector<Eigen::VectorXf>> existing_state_histories;
-	std::vector<std::vector<std::vector<double>>> existing_obs_histories;
-	std::vector<std::vector<double>> existing_target_val_histories;
-	std::vector<std::vector<double>> existing_misguess_histories;
+	std::vector<Eigen::VectorXf> existing_state_histories;
+	std::vector<std::vector<double>> existing_obs_histories;
+	std::vector<double> existing_target_val_histories;
 
 	Network* existing_score_network;
-	Network* existing_misguess_network;
 
 	int num_instances_until_target;
 
@@ -56,10 +52,8 @@ public:
 	std::vector<Eigen::VectorXf> new_state_histories;
 	std::vector<std::vector<double>> new_obs_histories;
 	std::vector<double> new_target_val_histories;
-	std::vector<double> new_misguess_histories;
 
 	Network* new_score_network;
-	Network* new_misguess_network;
 
 	double sum_vals;
 
@@ -141,8 +135,7 @@ public:
 
 	void backprop(Eigen::VectorXf& state,
 				  std::vector<double>& obs,
-				  double target_val,
-				  double misguess);
+				  double target_val);
 	void update();
 
 	void add(SolutionWrapper* wrapper);

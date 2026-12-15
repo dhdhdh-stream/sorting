@@ -37,20 +37,9 @@ void ExploreExperiment::explore_check_activate(vector<double>& obs,
 
 		if (wrapper->is_explore
 				&& wrapper->experiment_index == this->experiment_index) {
-			double existing_predicted;
-			if (this->minimize_misguess) {
-				this->existing_score_network->activate(wrapper->states.back(),
-													   obs);
-				this->existing_misguess_network->activate(wrapper->states.back(),
-														  obs);
-				existing_predicted = this->existing_score_network->output->acti_vals[0]
-					- MISGUESS_FACTOR * this->existing_misguess_network->output->acti_vals[0];
-			} else {
-				this->existing_score_network->activate(wrapper->states.back(),
-													   obs);
-				existing_predicted = this->existing_score_network->output->acti_vals[0];
-			}
-			history->existing_predicted = existing_predicted;
+			this->existing_score_network->activate(wrapper->states.back(),
+												   obs);
+			history->existing_predicted = this->existing_score_network->output->acti_vals[0];
 			history->scope_histories.push_back(wrapper->scope_histories.back());
 
 			bool exit_is_next;
@@ -262,23 +251,12 @@ void ExploreExperiment::explore_backprop(double target_val,
 		if (history->has_explore) {
 			this->state_iter++;
 
-			double improvement = target_val - history->scope_histories[0]->start_score;
 			double curr_vs_surprise;
-			if (this->minimize_misguess) {
-				double misguess = abs(improvement - history->scope_histories[0]->score_signal);
-				if (this->is_signal) {
-					curr_vs_surprise = (history->scope_histories[0]->score_signal - MISGUESS_FACTOR * misguess)
-						- history->existing_predicted;
-				} else {
-					curr_vs_surprise = (improvement - MISGUESS_FACTOR * misguess)
-						- history->existing_predicted;
-				}
+			if (this->is_signal) {
+				curr_vs_surprise = history->scope_histories[0]->score_signal - history->existing_predicted;
 			} else {
-				if (this->is_signal) {
-					curr_vs_surprise = history->scope_histories[0]->score_signal - history->existing_predicted;
-				} else {
-					curr_vs_surprise = improvement - history->existing_predicted;
-				}
+				double improvement = target_val - history->scope_histories[0]->start_score;
+				curr_vs_surprise = improvement - history->existing_predicted;
 			}
 
 			bool is_vs_success = false;

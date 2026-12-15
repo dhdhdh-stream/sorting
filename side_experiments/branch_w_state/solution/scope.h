@@ -42,8 +42,6 @@ public:
 	double predict_rate;
 
 	ScoreNetwork* score_network;
-	// temp
-	double misguess_average;
 
 	std::vector<Scope*> child_scopes;
 
@@ -51,6 +49,7 @@ public:
 	std::vector<ScopeNode*> generic_scope_nodes;
 
 	std::vector<std::list<double>> train_new_last_scores;
+	std::list<double> predict_last_scores;
 
 	Scope();
 	~Scope();

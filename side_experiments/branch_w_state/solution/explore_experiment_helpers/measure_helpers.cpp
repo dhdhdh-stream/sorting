@@ -28,29 +28,12 @@ void ExploreExperiment::measure_check_activate(vector<double>& obs,
 											   SolutionWrapper* wrapper) {
 	if (wrapper->is_explore
 			&& wrapper->experiment_index == this->experiment_index) {
-		double existing_predicted;
-		double new_predicted;
-		if (this->minimize_misguess) {
-			this->existing_score_network->activate(wrapper->states.back(),
-												   obs);
-			this->existing_misguess_network->activate(wrapper->states.back(),
-													  obs);
-			existing_predicted = this->existing_score_network->output->acti_vals[0]
-				- MISGUESS_FACTOR * this->existing_misguess_network->output->acti_vals[0];
-			this->new_score_network->activate(wrapper->states.back(),
-											  obs);
-			this->new_misguess_network->activate(wrapper->states.back(),
-												 obs);
-			new_predicted = this->new_score_network->output->acti_vals[0]
-				- MISGUESS_FACTOR * this->new_misguess_network->output->acti_vals[0];
-		} else {
-			this->existing_score_network->activate(wrapper->states.back(),
-												   obs);
-			existing_predicted = this->existing_score_network->output->acti_vals[0];
-			this->new_score_network->activate(wrapper->states.back(),
-											  obs);
-			new_predicted = this->new_score_network->output->acti_vals[0];
-		}
+		this->existing_score_network->activate(wrapper->states.back(),
+											   obs);
+		double existing_predicted = this->existing_score_network->output->acti_vals[0];
+		this->new_score_network->activate(wrapper->states.back(),
+										  obs);
+		double new_predicted = this->new_score_network->output->acti_vals[0];
 
 		bool is_branch;
 		if (new_predicted >= existing_predicted) {

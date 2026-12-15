@@ -8,6 +8,7 @@
 #include "explore_experiment.h"
 #include "globals.h"
 #include "noop_node.h"
+#include "predict_experiment.h"
 #include "scope.h"
 #include "scope_node.h"
 #include "solution.h"
@@ -167,13 +168,24 @@ void create_experiment(ScopeHistory* scope_history,
 			}
 		}
 
-		ExploreExperiment* new_experiment = new ExploreExperiment(
-			wrapper,
-			wrapper->experiment_index,
-			context_it->second.explore_node->parent,
-			context_it->second.explore_node,
-			context_it->second.explore_is_branch,
-			exit_next_node);
+		AbstractExperiment* new_experiment;
+		if (wrapper->solution->timestamp % 2 == 0) {
+			new_experiment = new ExploreExperiment(
+				wrapper,
+				wrapper->experiment_index,
+				context_it->second.explore_node->parent,
+				context_it->second.explore_node,
+				context_it->second.explore_is_branch,
+				exit_next_node);
+		} else {
+			new_experiment = new PredictExperiment(
+				wrapper,
+				wrapper->experiment_index,
+				context_it->second.explore_node->parent,
+				context_it->second.explore_node,
+				context_it->second.explore_is_branch,
+				exit_next_node);
+		}
 		switch (context_it->second.explore_node->type) {
 		case NODE_TYPE_NOOP:
 			{

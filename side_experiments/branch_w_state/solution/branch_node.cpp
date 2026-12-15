@@ -22,9 +22,7 @@ BranchNode::BranchNode() {
 
 BranchNode::~BranchNode() {
 	delete this->original_score_network;
-	delete this->original_misguess_network;
 	delete this->branch_score_network;
-	delete this->branch_misguess_network;
 
 	delete this->branch_predict_network;
 
@@ -38,11 +36,8 @@ BranchNode::~BranchNode() {
 
 void BranchNode::copy_from(BranchNode* original,
 						   Solution* parent_solution) {
-	this->minimize_misguess = original->minimize_misguess;
 	this->original_score_network = new Network(original->original_score_network);
-	this->original_misguess_network = new Network(original->original_misguess_network);
 	this->branch_score_network = new Network(original->branch_score_network);
-	this->branch_misguess_network = new Network(original->branch_misguess_network);
 
 	this->branch_predict_network = new ScoreNetwork(original->branch_predict_network);
 
@@ -73,11 +68,8 @@ void BranchNode::copy_from(BranchNode* original,
 }
 
 void BranchNode::save(ofstream& output_file) {
-	output_file << this->minimize_misguess << endl;
 	this->original_score_network->save(output_file);
-	this->original_misguess_network->save(output_file);
 	this->branch_score_network->save(output_file);
-	this->branch_misguess_network->save(output_file);
 
 	this->branch_predict_network->save(output_file);
 
@@ -112,14 +104,8 @@ void BranchNode::save(ofstream& output_file) {
 
 void BranchNode::load(ifstream& input_file,
 					  Solution* parent_solution) {
-	string minimize_misguess_line;
-	getline(input_file, minimize_misguess_line);
-	this->minimize_misguess = stoi(minimize_misguess_line);
-
 	this->original_score_network = new Network(input_file);
-	this->original_misguess_network = new Network(input_file);
 	this->branch_score_network = new Network(input_file);
-	this->branch_misguess_network = new Network(input_file);
 
 	this->branch_predict_network = new ScoreNetwork(input_file);
 
@@ -157,7 +143,6 @@ void BranchNode::load(ifstream& input_file,
 
 	cout << "this->parent->id: " << this->parent->id << endl;
 	cout << "this->id: " << this->id << endl;
-	cout << "this->minimize_misguess: " << this->minimize_misguess << endl;
 	cout << "this->was_signal: " << this->was_signal << endl;
 
 	string consec_original_line;

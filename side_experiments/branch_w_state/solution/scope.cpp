@@ -100,7 +100,6 @@ void Scope::copy_from(Scope* original,
 	this->predict_rate = original->predict_rate;
 
 	this->score_network = new ScoreNetwork(original->score_network);
-	this->misguess_average = original->misguess_average;
 
 	for (int c_index = 0; c_index < (int)original->child_scopes.size(); c_index++) {
 		this->child_scopes.push_back(parent_solution->scopes[original->child_scopes[c_index]->id]);
@@ -117,6 +116,7 @@ void Scope::copy_from(Scope* original,
 	}
 
 	this->train_new_last_scores = original->train_new_last_scores;
+	this->predict_last_scores = original->predict_last_scores;
 }
 
 void Scope::save(ofstream& output_file) {
@@ -139,7 +139,6 @@ void Scope::save(ofstream& output_file) {
 	output_file << this->predict_rate << endl;
 
 	this->score_network->save(output_file);
-	output_file << this->misguess_average << endl;
 
 	output_file << this->child_scopes.size() << endl;
 	for (int c_index = 0; c_index < (int)this->child_scopes.size(); c_index++) {
@@ -161,6 +160,12 @@ void Scope::save(ofstream& output_file) {
 				it != this->train_new_last_scores[l_index].end(); it++) {
 			output_file << *it << endl;
 		}
+	}
+
+	output_file << this->predict_last_scores.size() << endl;
+	for (list<double>::iterator it = this->predict_last_scores.begin();
+			it != this->predict_last_scores.end(); it++) {
+		output_file << *it << endl;
 	}
 }
 
@@ -241,14 +246,6 @@ void Scope::load(ifstream& input_file,
 
 	this->score_network = new ScoreNetwork(input_file);
 
-	string misguess_average_line;
-	getline(input_file, misguess_average_line);
-	this->misguess_average = stod(misguess_average_line);
-
-	// temp
-	cout << "this->id: " << this->id << endl;
-	cout << "this->misguess_average: " << this->misguess_average << endl;
-
 	string num_child_scopes_line;
 	getline(input_file, num_child_scopes_line);
 	int num_child_scopes = stoi(num_child_scopes_line);
@@ -290,6 +287,15 @@ void Scope::load(ifstream& input_file,
 			getline(input_file, score_line);
 			this->train_new_last_scores[l_index].push_back(stod(score_line));
 		}
+	}
+
+	string num_predict_last_scores_line;
+	getline(input_file, num_predict_last_scores_line);
+	int num_predict_last_scores = stoi(num_predict_last_scores_line);
+	for (int e_index = 0; e_index < num_predict_last_scores; e_index++) {
+		string score_line;
+		getline(input_file, score_line);
+		this->predict_last_scores.push_back(stod(score_line));
 	}
 }
 
