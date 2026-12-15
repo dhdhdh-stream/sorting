@@ -25,9 +25,9 @@ void PredictExperiment::experiment_check_activate(vector<double>& obs,
 									  wrapper);
 		break;
 	case PREDICT_EXPERIMENT_STATE_MEASURE:
-		// measure_check_activate(obs,
-		// 					   explore_experiment_history,
-		// 					   wrapper);
+		measure_check_activate(obs,
+							   predict_experiment_history,
+							   wrapper);
 		break;
 	}
 }
@@ -38,10 +38,10 @@ void PredictExperiment::experiment_step(vector<double>& obs,
 										SolutionWrapper* wrapper) {
 	switch (this->state) {
 	case PREDICT_EXPERIMENT_STATE_MEASURE:
-		// measure_step(obs,
-		// 			 action,
-		// 			 is_next,
-		// 			 wrapper);
+		measure_step(obs,
+					 action,
+					 is_next,
+					 wrapper);
 		break;
 	}
 }
@@ -50,8 +50,8 @@ void PredictExperiment::experiment_step_callback(vector<double>& obs,
 												 SolutionWrapper* wrapper) {
 	switch (this->state) {
 	case PREDICT_EXPERIMENT_STATE_MEASURE:
-		// measure_callback(obs,
-		// 				 wrapper);
+		measure_callback(obs,
+						 wrapper);
 		break;
 	}
 }
@@ -60,8 +60,8 @@ void PredictExperiment::experiment_exit_step(vector<double>& obs,
 											 SolutionWrapper* wrapper) {
 	switch (this->state) {
 	case PREDICT_EXPERIMENT_STATE_MEASURE:
-		// measure_exit_step(obs,
-		// 				  wrapper);
+		measure_exit_step(obs,
+						  wrapper);
 		break;
 	}
 }
@@ -77,9 +77,9 @@ void PredictExperiment::backprop(double target_val,
 								wrapper);
 		break;
 	case PREDICT_EXPERIMENT_STATE_MEASURE:
-		// measure_backprop(target_val,
-		// 				 predict_experiment_history,
-		// 				 wrapper);
+		measure_backprop(target_val,
+						 predict_experiment_history,
+						 wrapper);
 		break;
 	}
 }

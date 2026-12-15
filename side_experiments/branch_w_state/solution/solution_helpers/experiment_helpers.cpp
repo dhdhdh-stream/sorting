@@ -169,7 +169,8 @@ void create_experiment(ScopeHistory* scope_history,
 		}
 
 		AbstractExperiment* new_experiment;
-		if (wrapper->solution->timestamp % 2 == 0) {
+		if (context_it->second.explore_node->parent->predict_explore_num_stabilize < NEW_SCOPE_NUM_STABILIZE
+				|| wrapper->solution->timestamp % 2 == 0) {
 			new_experiment = new ExploreExperiment(
 				wrapper,
 				wrapper->experiment_index,

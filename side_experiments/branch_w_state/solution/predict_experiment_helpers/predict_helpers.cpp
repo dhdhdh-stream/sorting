@@ -12,6 +12,8 @@
 #include "scope.h"
 #include "scope_node.h"
 #include "score_network.h"
+#include "solution.h"
+#include "solution_wrapper.h"
 
 using namespace std;
 
@@ -210,7 +212,7 @@ bool PredictExperiment::predict_cycle() {
 			delete this->new_score_network;
 		}
 		this->new_score_network = new Network(NUM_STATES,
-											  this->existing_obs_histories.size());
+											  wrapper->solution->num_obs);
 		double hidden_1_average_max_update = 0.0;
 		double hidden_2_average_max_update = 0.0;
 		double hidden_3_average_max_update = 0.0;
