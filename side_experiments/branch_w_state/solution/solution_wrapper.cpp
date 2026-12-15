@@ -135,7 +135,9 @@ void SolutionWrapper::combine(string other_path,
 			scope->generic_scope_nodes.push_back(new_scope_node);
 		}
 
-		new_scope->train_new_last_scores.clear();
+		for (int l_index = 0; l_index < (int)TRAIN_NEW_NUM_DATAPOINTS.size(); l_index++) {
+			new_scope->train_new_last_scores[l_index].clear();
+		}
 	}
 
 	other->scopes.clear();

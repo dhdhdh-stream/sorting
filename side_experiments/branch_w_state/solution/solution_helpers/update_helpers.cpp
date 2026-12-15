@@ -193,10 +193,18 @@ void update_helper(SolutionWrapper* wrapper,
 						branch_node->original_val_average = 0.999*branch_node->original_val_average + 0.001*target_val;
 
 						branch_node->original_score_network->epoch_iter++;
-						if (branch_node->original_score_network->epoch_iter >= UPDATE_EPOCH_SIZE) {
-							branch_node->original_score_network->update();
+						if (branch_node->ramp < MAX_RAMP) {
+							if (branch_node->original_score_network->epoch_iter >= INIT_EPOCH_SIZE) {
+								branch_node->original_score_network->update(SCORE_INIT_LEARNING_RATE);
 
-							branch_node->original_score_network->epoch_iter = 0;
+								branch_node->original_score_network->epoch_iter = 0;
+							}
+						} else {
+							if (branch_node->original_score_network->epoch_iter >= UPDATE_EPOCH_SIZE) {
+								branch_node->original_score_network->update(SCORE_UPDATE_LEARNING_RATE);
+
+								branch_node->original_score_network->epoch_iter = 0;
+							}
 						}
 
 						for (int e_index = 0; e_index < (int)branch_node->original_experiments.size(); e_index++) {
@@ -211,10 +219,18 @@ void update_helper(SolutionWrapper* wrapper,
 						branch_node->branch_val_average = 0.999*branch_node->branch_val_average + 0.001*target_val;
 
 						branch_node->branch_score_network->epoch_iter++;
-						if (branch_node->branch_score_network->epoch_iter >= UPDATE_EPOCH_SIZE) {
-							branch_node->branch_score_network->update();
+						if (branch_node->ramp < MAX_RAMP) {
+							if (branch_node->branch_score_network->epoch_iter >= INIT_EPOCH_SIZE) {
+								branch_node->branch_score_network->update(SCORE_INIT_LEARNING_RATE);
 
-							branch_node->branch_score_network->epoch_iter = 0;
+								branch_node->branch_score_network->epoch_iter = 0;
+							}
+						} else {
+							if (branch_node->branch_score_network->epoch_iter >= UPDATE_EPOCH_SIZE) {
+								branch_node->branch_score_network->update(SCORE_UPDATE_LEARNING_RATE);
+
+								branch_node->branch_score_network->epoch_iter = 0;
+							}
 						}
 
 						for (int e_index = 0; e_index < (int)branch_node->branch_experiments.size(); e_index++) {

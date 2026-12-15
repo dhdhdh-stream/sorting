@@ -42,7 +42,7 @@ public:
 					   double& output_average_max_update);
 
 	void backprop(double error);
-	void update();
+	void update(double learning_rate);
 
 	void save(std::ofstream& output_file);
 };

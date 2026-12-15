@@ -131,8 +131,8 @@ void PredictExperiment::update() {
 	switch (this->state) {
 	case PREDICT_EXPERIMENT_STATE_MEASURE:
 		this->existing_score_network->epoch_iter++;
-		if (this->existing_score_network->epoch_iter >= UPDATE_EPOCH_SIZE) {
-			this->existing_score_network->update();
+		if (this->existing_score_network->epoch_iter >= INIT_EPOCH_SIZE) {
+			this->existing_score_network->update(SCORE_INIT_LEARNING_RATE);
 
 			this->existing_score_network->epoch_iter = 0;
 		}

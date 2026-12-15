@@ -11,7 +11,8 @@ const double MIN_STANDARD_DEVIATION = 0.00001;
  */
 const double REGRESSION_WEIGHT_LIMIT = 100000.0;
 
-const double SCORE_LEARNING_RATE = 0.001;
+const double SCORE_INIT_LEARNING_RATE = 0.001;
+const double SCORE_UPDATE_LEARNING_RATE = 0.0001;
 const double STATE_LEARNING_RATE = 0.001;
 
 const int INIT_EPOCH_SIZE = 10;
