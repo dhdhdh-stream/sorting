@@ -248,27 +248,11 @@ void update_helper(SolutionWrapper* wrapper,
 	for (int s_index = 0; s_index < (int)wrapper->ramp_tracker.size(); s_index++) {
 		for (map<BranchNode*, bool>::iterator it = wrapper->ramp_tracker[s_index].begin();
 				it != wrapper->ramp_tracker[s_index].end(); it++) {
-			if (it->second) {
-				it->first->new_sum_score += target_val;
-				it->first->new_count++;
-			} else {
-				it->first->existing_sum_score += target_val;
-				it->first->existing_count++;
-			}
+			it->first->ramp_iter++;
 
-			if (it->first->new_count + it->first->existing_count >= ITERS_PER_RAMP) {
-				double existing_score = it->first->existing_sum_score / it->first->existing_count;
-				double new_score = it->first->new_sum_score / it->first->new_count;
-				if (new_score > existing_score) {
-					it->first->ramp++;
-				} else {
-					it->first->ramp--;
-				}
-
-				it->first->existing_sum_score = 0.0;
-				it->first->existing_count = 0;
-				it->first->new_sum_score = 0.0;
-				it->first->new_count = 0;
+			if (it->first->ramp_iter >= ITERS_PER_RAMP) {
+				it->first->ramp++;
+				it->first->ramp_iter = 0;
 			}
 		}
 	}

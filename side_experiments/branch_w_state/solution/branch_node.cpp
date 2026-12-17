@@ -45,10 +45,7 @@ void BranchNode::copy_from(BranchNode* original,
 	this->branch_next_node_id = original->branch_next_node_id;
 
 	this->ramp = original->ramp;
-	this->existing_sum_score = original->existing_sum_score;
-	this->existing_count = original->existing_count;
-	this->new_sum_score = original->new_sum_score;
-	this->new_count = original->new_count;
+	this->ramp_iter = original->ramp_iter;
 
 	this->was_signal = original->was_signal;
 
@@ -77,10 +74,7 @@ void BranchNode::save(ofstream& output_file) {
 	output_file << this->branch_next_node_id << endl;
 
 	output_file << this->ramp << endl;
-	output_file << this->existing_sum_score << endl;
-	output_file << this->existing_count << endl;
-	output_file << this->new_sum_score << endl;
-	output_file << this->new_count << endl;
+	output_file << this->ramp_iter << endl;
 
 	output_file << this->was_signal << endl;
 
@@ -121,21 +115,9 @@ void BranchNode::load(ifstream& input_file,
 	getline(input_file, ramp_line);
 	this->ramp = stoi(ramp_line);
 
-	string existing_sum_score_line;
-	getline(input_file, existing_sum_score_line);
-	this->existing_sum_score = stod(existing_sum_score_line);
-
-	string existing_count_line;
-	getline(input_file, existing_count_line);
-	this->existing_count = stoi(existing_count_line);
-
-	string new_sum_score_line;
-	getline(input_file, new_sum_score_line);
-	this->new_sum_score = stod(new_sum_score_line);
-
-	string new_count_line;
-	getline(input_file, new_count_line);
-	this->new_count = stoi(new_count_line);
+	string ramp_iter_line;
+	getline(input_file, ramp_iter_line);
+	this->ramp_iter = stoi(ramp_iter_line);
 
 	string was_signal_line;
 	getline(input_file, was_signal_line);

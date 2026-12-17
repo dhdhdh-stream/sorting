@@ -39,10 +39,7 @@ public:
 	AbstractNode* branch_next_node;
 
 	int ramp;
-	double existing_sum_score;
-	int existing_count;
-	double new_sum_score;
-	int new_count;
+	int ramp_iter;
 
 	bool was_signal;
 

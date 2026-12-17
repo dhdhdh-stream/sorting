@@ -24,15 +24,11 @@ void SolutionWrapper::experiment_init(vector<double> obs) {
 	this->curr_run_seed = xorshift(this->starting_run_seed);
 	#endif /* MDEBUG */
 
-	#if defined(MDEBUG) && MDEBUG
-	uniform_int_distribution<int> is_explore_distribution(0, 1);
-	#else
-	uniform_int_distribution<int> is_explore_distribution(0, 3);
-	#endif /* MDEBUG */
-	if (is_explore_distribution(generator) == 0) {
-		this->is_explore = true;
-	} else {
+	uniform_int_distribution<int> is_existing_distribution(0, 3);
+	if (is_existing_distribution(generator) == 0) {
 		this->is_explore = false;
+	} else {
+		this->is_explore = true;
 	}
 
 	uniform_int_distribution<int> experiment_distribution(0, DIVERSITY-1);

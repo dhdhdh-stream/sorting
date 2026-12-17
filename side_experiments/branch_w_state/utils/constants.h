@@ -65,7 +65,7 @@ const int TRAIN_NEW_MIN_NUM_LAST_TRACK = 2;
 const std::vector<double> TRAIN_NEW_LAST_BETTER_THAN_RATIO{0.5, 0.5, 0.5};
 #else
 const int TRAIN_NEW_NUM_LAST_TRACK = 20;
-const int TRAIN_NEW_MIN_NUM_LAST_TRACK = 5;
+const int TRAIN_NEW_MIN_NUM_LAST_TRACK = 2;
 const std::vector<double> TRAIN_NEW_LAST_BETTER_THAN_RATIO{0.8, 0.8, 0.5};
 #endif /* MDEBUG */
 
@@ -75,18 +75,16 @@ const int MEASURE_MIN_NUM_LAST_TRACK = 2;
 const double MEASURE_LAST_BETTER_THAN_RATIO = 0.5;
 #else
 const int MEASURE_NUM_LAST_TRACK = 20;
-const int MEASURE_MIN_NUM_LAST_TRACK = 10;
-const double MEASURE_LAST_BETTER_THAN_RATIO = 0.6;
+const int MEASURE_MIN_NUM_LAST_TRACK = 2;
+const double MEASURE_LAST_BETTER_THAN_RATIO = 0.5;
 #endif /* MDEBUG */
 
 #if defined(MDEBUG) && MDEBUG
 const int MAX_RAMP = 5;
-const int STARTING_RAMP = 2;
 const int ITERS_PER_RAMP = 2;
 #else
 const int MAX_RAMP = 20;
-const int STARTING_RAMP = 2;
-const int ITERS_PER_RAMP = 10000;
+const int ITERS_PER_RAMP = 2000;
 #endif /* MDEBUG */
 
 const int GENERALIZE_ITER = 6;
