@@ -412,7 +412,7 @@ ScopeHistory* ScopeHistory::copy() {
 	new_history->obs = this->obs;
 
 	for (int h_index = 0; h_index < (int)this->node_histories.size(); h_index++) {
-		this->node_histories.push_back(this->node_histories[h_index]->copy());
+		new_history->node_histories.push_back(this->node_histories[h_index]->copy());
 	}
 
 	new_history->score_signal = this->score_signal;

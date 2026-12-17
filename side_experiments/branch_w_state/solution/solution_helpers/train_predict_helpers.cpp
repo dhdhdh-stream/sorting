@@ -29,8 +29,8 @@
 using namespace std;
 
 #if defined(MDEBUG) && MDEBUG
-const int PREDICT_INIT_NUM_SAMPLES = 10;
-const int PREDICT_INIT_NUM_ITERS = 10;
+const int PREDICT_INIT_NUM_SAMPLES = 100;
+const int PREDICT_INIT_NUM_ITERS = 100;
 #else
 const int PREDICT_INIT_NUM_SAMPLES = 2000;
 const int PREDICT_INIT_NUM_ITERS = 100000;
@@ -276,7 +276,7 @@ void train_predict_helper(SolutionWrapper* wrapper,
 					scope->existing_target_val_histories.push_back(target_val);
 				}
 			} else {
-				scope->explore_scope_histories.push_back(wrapper->run_predict_scope_histories[i_index]);
+				scope->explore_scope_histories.push_back(wrapper->run_predict_scope_histories[i_index]->copy());
 				scope->explore_index_histories.push_back(wrapper->run_predict_indexes[i_index]);
 				scope->explore_target_val_histories.push_back(target_val);
 
