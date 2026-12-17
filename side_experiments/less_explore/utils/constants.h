@@ -26,7 +26,7 @@ const std::vector<int> TRAIN_NEW_NUM_DATAPOINTS{100, 500, 4000};
  *   - update can save bad initial networks but requires many samples
  *     - 4000/40000 better than 100/400000
  */
-const int MEASURE_NUM_DATAPOINTS = 200;
+const int MEASURE_NUM_DATAPOINTS = 1000;
 #endif /* MDEBUG */
 
 #if defined(MDEBUG) && MDEBUG
@@ -54,13 +54,23 @@ const int DIVERSITY = 5;
 #endif /* MDEBUG */
 
 #if defined(MDEBUG) && MDEBUG
-const int NUM_LAST_TRACK = 4;
-const int MIN_NUM_LAST_TRACK = 2;
-const double LAST_BETTER_THAN_RATIO = 0.5;
+const int TRAIN_NEW_NUM_LAST_TRACK = 4;
+const int TRAIN_NEW_MIN_NUM_LAST_TRACK = 2;
+const std::vector<double> TRAIN_NEW_LAST_BETTER_THAN_RATIO{0.5, 0.5, 0.5};
 #else
-const int NUM_LAST_TRACK = 10;
-const int MIN_NUM_LAST_TRACK = 4;
-const double LAST_BETTER_THAN_RATIO = 0.5;
+const int TRAIN_NEW_NUM_LAST_TRACK = 20;
+const int TRAIN_NEW_MIN_NUM_LAST_TRACK = 2;
+const std::vector<double> TRAIN_NEW_LAST_BETTER_THAN_RATIO{0.8, 0.8, 0.5};
+#endif /* MDEBUG */
+
+#if defined(MDEBUG) && MDEBUG
+const int MEASURE_NUM_LAST_TRACK = 4;
+const int MEASURE_MIN_NUM_LAST_TRACK = 2;
+const double MEASURE_LAST_BETTER_THAN_RATIO = 0.5;
+#else
+const int MEASURE_NUM_LAST_TRACK = 20;
+const int MEASURE_MIN_NUM_LAST_TRACK = 2;
+const double MEASURE_LAST_BETTER_THAN_RATIO = 0.5;
 #endif /* MDEBUG */
 
 #if defined(MDEBUG) && MDEBUG

@@ -100,7 +100,7 @@ void Solution::init(ProblemType* problem_type) {
 	start_node->next_node_id = -1;
 	start_node->next_node = NULL;
 
-	new_scope->last_scores = vector<list<double>>(TRAIN_NEW_NUM_DATAPOINTS.size());
+	new_scope->train_new_last_scores = vector<list<double>>(TRAIN_NEW_NUM_DATAPOINTS.size());
 
 	this->starting_scope = new_scope;
 	this->starting_num_improvements = 0;

@@ -34,7 +34,7 @@ const int ITERS_PER_BATCH = 2;
 #else
 const int MIN_BATCH_SIZE = 100;
 const int BATCH_SIZE = 1000;
-const int ITERS_PER_BATCH = 20;
+const int ITERS_PER_BATCH = 10;
 #endif /* MDEBUG */
 
 void update_helper(ScopeHistory* scope_history,
@@ -90,10 +90,6 @@ void update_helper(ScopeHistory* scope_history,
 				BranchNodeHistory* branch_node_history = (BranchNodeHistory*)h_it->second;
 
 				if (branch_node_history->is_branch) {
-					branch_node->branch_network->activate(branch_node_history->obs);
-					double error = target_val - branch_node->branch_network->output->acti_vals(0);
-					branch_node->branch_network->backprop(error);
-
 					branch_node->branch_obs_histories.back().push_back(branch_node_history->obs);
 
 					branch_node->branch_curr_num_instances++;
