@@ -75,6 +75,8 @@ public:
 class ActionNodeHistory : public AbstractNodeHistory {
 public:
 	ActionNodeHistory(ActionNode* node);
+
+	AbstractNodeHistory* copy();
 };
 
 class TrainActionNodeHistory : public TrainAbstractNodeHistory {

@@ -36,6 +36,13 @@ Scope::~Scope() {
 	/**
 	 * - generic_action_nodes, generic_scope_nodes deleted in nodes
 	 */
+
+	for (int h_index = 0; h_index < (int)this->existing_scope_histories.size(); h_index++) {
+		delete this->existing_scope_histories[h_index];
+	}
+	for (int h_index = 0; h_index < (int)this->explore_scope_histories.size(); h_index++) {
+		delete this->explore_scope_histories[h_index];
+	}
 }
 
 void Scope::copy_from(Scope* original,
@@ -94,8 +101,7 @@ void Scope::copy_from(Scope* original,
 	this->obs_network = new ObsNetwork(original->obs_network);
 	this->start_score_network = new ScoreNetwork(original->start_score_network);
 
-	this->predict_explore_num_stabilize = original->predict_explore_num_stabilize;
-	this->predict_existing_num_stabilize = original->predict_existing_num_stabilize;
+	this->predict_is_init = original->predict_is_init;
 
 	this->predict_rate = original->predict_rate;
 
@@ -134,8 +140,7 @@ void Scope::save(ofstream& output_file) {
 	this->obs_network->save(output_file);
 	this->start_score_network->save(output_file);
 
-	output_file << this->predict_explore_num_stabilize << endl;
-	output_file << this->predict_existing_num_stabilize << endl;
+	output_file << this->predict_is_init << endl;
 
 	output_file << this->predict_rate << endl;
 
@@ -239,13 +244,9 @@ void Scope::load(ifstream& input_file,
 	this->obs_network = new ObsNetwork(input_file);
 	this->start_score_network = new ScoreNetwork(input_file);
 
-	string predict_explore_num_stabilize_line;
-	getline(input_file, predict_explore_num_stabilize_line);
-	this->predict_explore_num_stabilize = stoi(predict_explore_num_stabilize_line);
-
-	string predict_existing_num_stabilize_line;
-	getline(input_file, predict_existing_num_stabilize_line);
-	this->predict_existing_num_stabilize = stoi(predict_existing_num_stabilize_line);
+	string predict_is_init_line;
+	getline(input_file, predict_is_init_line);
+	this->predict_is_init = stoi(predict_is_init_line);
 
 	string predict_rate_line;
 	getline(input_file, predict_rate_line);
@@ -398,4 +399,23 @@ ScopeHistory::~ScopeHistory() {
 	for (int h_index = 0; h_index < (int)this->node_histories.size(); h_index++) {
 		delete this->node_histories[h_index];
 	}
+}
+
+ScopeHistory* ScopeHistory::copy() {
+	ScopeHistory* new_history = new ScopeHistory(this->scope);
+
+	new_history->start_score = this->start_score;
+
+	new_history->outer_node = this->outer_node;
+	new_history->outer_state = this->outer_state;
+
+	new_history->obs = this->obs;
+
+	for (int h_index = 0; h_index < (int)this->node_histories.size(); h_index++) {
+		this->node_histories.push_back(this->node_histories[h_index]->copy());
+	}
+
+	new_history->score_signal = this->score_signal;
+
+	return new_history;
 }

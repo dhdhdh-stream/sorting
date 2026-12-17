@@ -63,6 +63,8 @@ public:
 class NoopNodeHistory : public AbstractNodeHistory {
 public:
 	NoopNodeHistory(NoopNode* node);
+
+	AbstractNodeHistory* copy();
 };
 
 #endif /* NOOP_NODE_H */

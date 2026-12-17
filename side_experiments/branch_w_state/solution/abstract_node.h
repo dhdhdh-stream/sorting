@@ -69,6 +69,8 @@ public:
 	std::vector<double> obs;
 
 	virtual ~AbstractNodeHistory() {};
+
+	virtual AbstractNodeHistory* copy() = 0;
 };
 
 class TrainAbstractNodeHistory {

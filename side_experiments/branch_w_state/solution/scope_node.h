@@ -97,6 +97,8 @@ public:
 
 	ScopeNodeHistory(ScopeNode* node);
 	~ScopeNodeHistory();
+
+	AbstractNodeHistory* copy();
 };
 
 class TrainScopeNodeHistory : public TrainAbstractNodeHistory {

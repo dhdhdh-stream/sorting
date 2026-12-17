@@ -129,6 +129,16 @@ ActionNodeHistory::ActionNodeHistory(ActionNode* node) {
 	this->node = node;
 }
 
+AbstractNodeHistory* ActionNodeHistory::copy() {
+	ActionNode* action_node = (ActionNode*)this->node;
+	ActionNodeHistory* new_history = new ActionNodeHistory(action_node);
+
+	new_history->state = this->state;
+	new_history->obs = this->obs;
+
+	return new_history;
+}
+
 TrainActionNodeHistory::TrainActionNodeHistory(ActionNode* node) {
 	this->node = node;
 }

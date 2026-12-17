@@ -36,8 +36,7 @@ public:
 	ObsNetwork* obs_network;
 	ScoreNetwork* start_score_network;
 
-	int predict_explore_num_stabilize;
-	int predict_existing_num_stabilize;
+	bool predict_is_init;
 
 	double predict_rate;
 
@@ -51,6 +50,13 @@ public:
 	std::vector<std::list<double>> train_new_last_scores;
 	std::list<double> predict_last_scores;
 	std::list<double> measure_last_scores;
+
+	std::vector<ScopeHistory*> existing_scope_histories;
+	std::vector<int> existing_index_histories;
+	std::vector<double> existing_target_val_histories;
+	std::vector<ScopeHistory*> explore_scope_histories;
+	std::vector<int> explore_index_histories;
+	std::vector<double> explore_target_val_histories;
 
 	Scope();
 	~Scope();
@@ -90,6 +96,8 @@ public:
 
 	ScopeHistory(Scope* scope);
 	~ScopeHistory();
+
+	ScopeHistory* copy();
 };
 
 #endif /* SCOPE_H */

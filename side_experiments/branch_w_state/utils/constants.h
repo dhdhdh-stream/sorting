@@ -80,12 +80,6 @@ const double MEASURE_LAST_BETTER_THAN_RATIO = 0.6;
 #endif /* MDEBUG */
 
 #if defined(MDEBUG) && MDEBUG
-const int NEW_SCOPE_NUM_STABILIZE = 200;
-#else
-const int NEW_SCOPE_NUM_STABILIZE = 100000;
-#endif /* MDEBUG */
-
-#if defined(MDEBUG) && MDEBUG
 const int MAX_RAMP = 5;
 const int STARTING_RAMP = 2;
 const int ITERS_PER_RAMP = 2;

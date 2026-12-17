@@ -97,3 +97,13 @@ void NoopNode::save_for_display(ofstream& output_file) {
 NoopNodeHistory::NoopNodeHistory(NoopNode* node) {
 	this->node = node;
 }
+
+AbstractNodeHistory* NoopNodeHistory::copy() {
+	NoopNode* noop_node = (NoopNode*)this->node;
+	NoopNodeHistory* new_history = new NoopNodeHistory(noop_node);
+
+	new_history->state = this->state;
+	new_history->obs = this->obs;
+
+	return new_history;
+}

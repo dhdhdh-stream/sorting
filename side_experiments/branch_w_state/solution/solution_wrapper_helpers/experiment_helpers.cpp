@@ -102,7 +102,7 @@ pair<bool,int> SolutionWrapper::experiment_step(vector<double> obs) {
 		} else {
 			if (this->allow_predict
 					&& !this->in_predict) {
-				if (this->scope_histories.back()->scope->predict_explore_num_stabilize >= NEW_SCOPE_NUM_STABILIZE) {
+				if (this->scope_histories.back()->scope->predict_is_init) {
 					if (distribution(generator) <= this->solution->predict_rate) {
 						uniform_int_distribution<int> predict_select_distribution(0, 4);
 						if (predict_select_distribution(generator) == 0) {
@@ -150,8 +150,7 @@ pair<bool,int> SolutionWrapper::experiment_step(vector<double> obs) {
 						}
 					}
 				} else {
-					if (!this->is_explore
-							&& this->scope_histories.back()->scope->predict_explore_num_stabilize > this->scope_histories.back()->scope->predict_existing_num_stabilize) {
+					if (!this->is_explore) {
 						if (distribution(generator) <= this->solution->predict_rate) {
 							uniform_int_distribution<int> predict_select_distribution(0, 4);
 							if (predict_select_distribution(generator) == 0) {
@@ -160,14 +159,12 @@ pair<bool,int> SolutionWrapper::experiment_step(vector<double> obs) {
 										this->run_predict_scope_histories.push_back(this->scope_histories.back());
 										this->run_predict_indexes.push_back(this->scope_histories.back()->node_histories.size()-1);
 										this->run_predict_is_existing.push_back(true);
-										this->scope_histories.back()->scope->predict_existing_num_stabilize++;
 									}
 								} else {
 									if (distribution(generator) <= this->node_context.back()->predict_rate) {
 										this->run_predict_scope_histories.push_back(this->scope_histories.back());
 										this->run_predict_indexes.push_back(this->scope_histories.back()->node_histories.size()-1);
 										this->run_predict_is_existing.push_back(true);
-										this->scope_histories.back()->scope->predict_existing_num_stabilize++;
 									}
 								}
 							}

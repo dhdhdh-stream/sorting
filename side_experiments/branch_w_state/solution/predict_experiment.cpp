@@ -30,15 +30,15 @@ PredictExperiment::PredictExperiment(SolutionWrapper* wrapper,
 	this->is_branch = is_branch;
 	this->exit_next_node = exit_next_node;
 
-	if (this->scope_context->predict_explore_num_stabilize < NEW_SCOPE_NUM_STABILIZE) {
-		this->is_signal = false;
-	} else {
+	if (this->scope_context->predict_is_init) {
 		uniform_int_distribution<int> is_signal_distribution(0, 1);
 		if (is_signal_distribution(generator) == 0) {
 			this->is_signal = true;
 		} else {
 			this->is_signal = false;
 		}
+	} else {
+		this->is_signal = false;
 	}
 
 	this->existing_score_network = NULL;

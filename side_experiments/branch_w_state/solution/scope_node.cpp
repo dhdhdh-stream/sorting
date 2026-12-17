@@ -150,6 +150,18 @@ ScopeNodeHistory::~ScopeNodeHistory() {
 	}
 }
 
+AbstractNodeHistory* ScopeNodeHistory::copy() {
+	ScopeNode* scope_node = (ScopeNode*)this->node;
+	ScopeNodeHistory* new_history = new ScopeNodeHistory(scope_node);
+
+	new_history->state = this->state;
+	new_history->obs = this->obs;
+
+	new_history->end_inner_state = this->end_inner_state;
+
+	return new_history;
+}
+
 TrainScopeNodeHistory::TrainScopeNodeHistory(ScopeNode* node) {
 	this->node = node;
 

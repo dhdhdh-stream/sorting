@@ -100,6 +100,8 @@ public:
 	bool is_branch;
 
 	BranchNodeHistory(BranchNode* node);
+
+	AbstractNodeHistory* copy();
 };
 
 class TrainPredictBranchNodeHistory : public TrainAbstractNodeHistory {

@@ -170,7 +170,7 @@ void create_experiment(ScopeHistory* scope_history,
 
 		AbstractExperiment* new_experiment;
 		uniform_int_distribution<int> predict_distribution(0, 1);
-		if (context_it->second.explore_node->parent->predict_explore_num_stabilize >= NEW_SCOPE_NUM_STABILIZE
+		if (context_it->second.explore_node->parent->predict_is_init
 				&& predict_distribution(generator) == 0) {
 			new_experiment = new PredictExperiment(
 				wrapper,
