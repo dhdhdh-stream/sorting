@@ -151,6 +151,9 @@ void Solution::init(ProblemType* problem_type) {
 
 	new_scope->train_new_last_scores = vector<list<double>>(TRAIN_NEW_NUM_DATAPOINTS.size());
 
+	new_scope->predict_existing_num_samples = 0;
+	new_scope->predict_explore_num_samples = 0;
+
 	this->starting_scope = new_scope;
 	this->starting_scope_num_improvements = 0;
 

@@ -81,10 +81,12 @@ const double MEASURE_LAST_BETTER_THAN_RATIO = 0.5;
 
 #if defined(MDEBUG) && MDEBUG
 const int MAX_RAMP = 5;
+const int STARTING_RAMP = 2;
 const int ITERS_PER_RAMP = 2;
 #else
 const int MAX_RAMP = 20;
-const int ITERS_PER_RAMP = 2000;
+const int STARTING_RAMP = 2;
+const int ITERS_PER_RAMP = 10000;
 #endif /* MDEBUG */
 
 const int GENERALIZE_ITER = 6;

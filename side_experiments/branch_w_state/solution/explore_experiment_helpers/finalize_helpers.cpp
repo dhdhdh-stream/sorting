@@ -422,8 +422,11 @@ void ExploreExperiment::add(SolutionWrapper* wrapper) {
 	new_branch_node->branch_score_network = this->new_score_network;
 	this->new_score_network = NULL;
 
-	new_branch_node->ramp = 1;
-	new_branch_node->ramp_iter = 0;
+	new_branch_node->ramp = STARTING_RAMP;
+	new_branch_node->existing_sum_score = 0.0;
+	new_branch_node->existing_count = 0;
+	new_branch_node->new_sum_score = 0.0;
+	new_branch_node->new_count = 0;
 
 	new_branch_node->was_signal = this->is_signal;
 
@@ -649,6 +652,11 @@ void ExploreExperiment::add(SolutionWrapper* wrapper) {
 			}
 
 			new_scope->train_new_last_scores = wrapper->solution->starting_scope->train_new_last_scores;
+			new_scope->predict_last_scores = wrapper->solution->starting_scope->predict_last_scores;
+			new_scope->measure_last_scores = wrapper->solution->starting_scope->measure_last_scores;
+
+			new_scope->predict_existing_num_samples = 0;
+			new_scope->predict_explore_num_samples = 0;
 
 			wrapper->solution->starting_scope = new_scope;
 			wrapper->solution->starting_scope_num_improvements = 0;

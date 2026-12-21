@@ -268,6 +268,12 @@ void train_predict_helper(SolutionWrapper* wrapper,
 								 wrapper->run_predict_is_existing[i_index],
 								 target_val,
 								 wrapper);
+
+			if (wrapper->run_predict_is_existing[i_index]) {
+				scope->predict_existing_num_samples++;
+			} else {
+				scope->predict_explore_num_samples++;
+			}
 		} else {
 			if (wrapper->run_predict_is_existing[i_index]) {
 				if (scope->existing_scope_histories.size() < scope->explore_scope_histories.size()) {

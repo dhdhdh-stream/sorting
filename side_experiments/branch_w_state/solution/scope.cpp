@@ -124,6 +124,9 @@ void Scope::copy_from(Scope* original,
 	this->train_new_last_scores = original->train_new_last_scores;
 	this->predict_last_scores = original->predict_last_scores;
 	this->measure_last_scores = original->measure_last_scores;
+
+	this->predict_existing_num_samples = original->predict_existing_num_samples;
+	this->predict_explore_num_samples = original->predict_explore_num_samples;
 }
 
 void Scope::save(ofstream& output_file) {
@@ -179,6 +182,9 @@ void Scope::save(ofstream& output_file) {
 			it != this->measure_last_scores.end(); it++) {
 		output_file << *it << endl;
 	}
+
+	output_file << this->predict_existing_num_samples << endl;
+	output_file << this->predict_explore_num_samples << endl;
 }
 
 void Scope::load(ifstream& input_file,
@@ -314,6 +320,14 @@ void Scope::load(ifstream& input_file,
 		getline(input_file, score_line);
 		this->measure_last_scores.push_back(stod(score_line));
 	}
+
+	string predict_existing_num_samples_line;
+	getline(input_file, predict_existing_num_samples_line);
+	this->predict_existing_num_samples = stoi(predict_existing_num_samples_line);
+
+	string predict_explore_num_samples_line;
+	getline(input_file, predict_explore_num_samples_line);
+	this->predict_explore_num_samples = stoi(predict_explore_num_samples_line);
 }
 
 void Scope::link(Solution* parent_solution) {

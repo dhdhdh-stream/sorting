@@ -24,11 +24,11 @@ void SolutionWrapper::experiment_init(vector<double> obs) {
 	this->curr_run_seed = xorshift(this->starting_run_seed);
 	#endif /* MDEBUG */
 
-	uniform_int_distribution<int> is_existing_distribution(0, 3);
-	if (is_existing_distribution(generator) == 0) {
-		this->is_explore = false;
-	} else {
+	uniform_int_distribution<int> is_explore_distribution(0, 3);
+	if (is_explore_distribution(generator) == 0) {
 		this->is_explore = true;
+	} else {
+		this->is_explore = false;
 	}
 
 	uniform_int_distribution<int> experiment_distribution(0, DIVERSITY-1);
@@ -41,6 +41,9 @@ void SolutionWrapper::experiment_init(vector<double> obs) {
 		this->allow_predict = false;
 	}
 	this->in_predict = false;
+	/**
+	 * - need to predict on existing to become robust against predict
+	 */
 
 	this->states.push_back(Eigen::VectorXf());
 	this->states.back().resize(NUM_STATES);

@@ -57,6 +57,8 @@ public:
 	std::vector<ScopeHistory*> explore_scope_histories;
 	std::vector<int> explore_index_histories;
 	std::vector<double> explore_target_val_histories;
+	int predict_existing_num_samples;
+	int predict_explore_num_samples;
 
 	Scope();
 	~Scope();
