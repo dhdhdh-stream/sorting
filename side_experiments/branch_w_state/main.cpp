@@ -1,8 +1,3 @@
-// TODO: pass in state, but don't backprop out
-// - theory is that stability isn't tied to the in and out, but to the length
-
-// TODO: have start score network
-
 #include <chrono>
 #include <iostream>
 #include <map>
@@ -104,6 +99,10 @@ int main(int argc, char* argv[]) {
 		#endif /* MDEBUG */
 	}
 
+	for (int s_index = 0; s_index < (int)solution_wrapper->solution->scopes.size(); s_index++) {
+		clean_scope(solution_wrapper->solution->scopes[s_index],
+					solution_wrapper);
+	}
 	solution_wrapper->clean_scopes();
 	solution_wrapper->save("saves/", filename);
 

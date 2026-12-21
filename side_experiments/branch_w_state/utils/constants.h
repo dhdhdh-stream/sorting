@@ -89,6 +89,22 @@ const int STARTING_RAMP = 2;
 const int ITERS_PER_RAMP = 10000;
 #endif /* MDEBUG */
 
+#if defined(MDEBUG) && MDEBUG
+const int MIN_BATCH_SIZE = 2;
+const int BATCH_SIZE = 10;
+const int ITERS_PER_BATCH = 2;
+#else
+const int MIN_BATCH_SIZE = 100;
+const int BATCH_SIZE = 1000;
+const int ITERS_PER_BATCH = 10;
+#endif /* MDEBUG */
+
+#if defined(MDEBUG) && MDEBUG
+const int PREDICT_INIT_NUM_ITERS = 100;
+#else
+const int PREDICT_INIT_NUM_ITERS = 100000;
+#endif /* MDEBUG */
+
 const int GENERALIZE_ITER = 6;
 
 const int EXPERIMENT_REFRESH_NUM_ITERS = 10;

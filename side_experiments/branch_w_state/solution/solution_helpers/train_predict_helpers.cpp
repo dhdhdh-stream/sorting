@@ -28,14 +28,6 @@
 
 using namespace std;
 
-#if defined(MDEBUG) && MDEBUG
-const int PREDICT_INIT_NUM_SAMPLES = 100;
-const int PREDICT_INIT_NUM_ITERS = 100;
-#else
-const int PREDICT_INIT_NUM_SAMPLES = 2000;
-const int PREDICT_INIT_NUM_ITERS = 100000;
-#endif /* MDEBUG */
-
 void train_predict_helper(ScopeHistory* scope_history,
 						  int index,
 						  bool is_existing,
@@ -262,69 +254,46 @@ void train_predict_helper(SolutionWrapper* wrapper,
 	for (int i_index = 0; i_index < (int)wrapper->run_predict_scope_histories.size(); i_index++) {
 		Scope* scope = wrapper->run_predict_scope_histories[i_index]->scope;
 
-		if (scope->predict_is_init) {
-			train_predict_helper(wrapper->run_predict_scope_histories[i_index],
-								 wrapper->run_predict_indexes[i_index],
-								 wrapper->run_predict_is_existing[i_index],
-								 target_val,
-								 wrapper);
-
-			if (wrapper->run_predict_is_existing[i_index]) {
-				scope->predict_existing_num_samples++;
-			} else {
-				scope->predict_explore_num_samples++;
-			}
+		if (scope->predict_scope_histories.size() < BATCH_SIZE) {
+			scope->predict_scope_histories.push_back(wrapper->run_predict_scope_histories[i_index]->copy());
+			scope->predict_index_histories.push_back(wrapper->run_predict_indexes[i_index]);
+			scope->predict_is_existing_histories.push_back(wrapper->run_predict_is_existing[i_index]);
+			scope->predict_target_val_histories.push_back(target_val);
 		} else {
-			if (wrapper->run_predict_is_existing[i_index]) {
-				if (scope->existing_scope_histories.size() < scope->explore_scope_histories.size()) {
-					scope->existing_scope_histories.push_back(wrapper->run_predict_scope_histories[i_index]->copy());
-					scope->existing_index_histories.push_back(wrapper->run_predict_indexes[i_index]);
-					scope->existing_target_val_histories.push_back(target_val);
-				}
-			} else {
-				scope->explore_scope_histories.push_back(wrapper->run_predict_scope_histories[i_index]->copy());
-				scope->explore_index_histories.push_back(wrapper->run_predict_indexes[i_index]);
-				scope->explore_target_val_histories.push_back(target_val);
+			delete scope->predict_scope_histories[scope->predict_index];
+			scope->predict_scope_histories[scope->predict_index] = wrapper->run_predict_scope_histories[i_index]->copy();
+			scope->predict_index_histories[scope->predict_index] = wrapper->run_predict_indexes[i_index];
+			scope->predict_is_existing_histories[scope->predict_index] = wrapper->run_predict_is_existing[i_index];
+			scope->predict_target_val_histories[scope->predict_index] = target_val;
+		}
 
-				if (scope->explore_target_val_histories.size() >= PREDICT_INIT_NUM_SAMPLES) {
-					uniform_int_distribution<int> is_existing_distribution(0, 1);
-					uniform_int_distribution<int> existing_distribution(0, scope->existing_scope_histories.size()-1);
-					uniform_int_distribution<int> explore_distribution(0, scope->explore_scope_histories.size()-1);
-					for (int i_index = 0; i_index < PREDICT_INIT_NUM_ITERS; i_index++) {
-						if (is_existing_distribution(generator) == 0) {
-							int sample_index = existing_distribution(generator);
+		scope->predict_index++;
+		if (scope->predict_index >= BATCH_SIZE) {
+			scope->predict_index = 0;
+		}
 
-							train_predict_helper(scope->existing_scope_histories[sample_index],
-												 scope->existing_index_histories[sample_index],
-												 true,
-												 scope->existing_target_val_histories[sample_index],
-												 wrapper);
-						} else {
-							int sample_index = explore_distribution(generator);
+		scope->predict_sum_samples++;
+		if (scope->predict_sum_samples == BATCH_SIZE) {
+			uniform_int_distribution<int> sample_distribution(0, scope->predict_scope_histories.size()-1);
+			for (int i_index = 0; i_index < PREDICT_INIT_NUM_ITERS; i_index++) {
+				int sample_index = sample_distribution(generator);
 
-							train_predict_helper(scope->explore_scope_histories[sample_index],
-												 scope->explore_index_histories[sample_index],
-												 false,
-												 scope->explore_target_val_histories[sample_index],
-												 wrapper);
-						}
-					}
+				train_predict_helper(scope->predict_scope_histories[sample_index],
+									 scope->predict_index_histories[sample_index],
+									 scope->predict_is_existing_histories[sample_index],
+									 scope->predict_target_val_histories[sample_index],
+									 wrapper);
+			}
+		} else if (scope->predict_sum_samples > BATCH_SIZE) {
+			uniform_int_distribution<int> sample_distribution(0, scope->predict_scope_histories.size()-1);
+			for (int i_index = 0; i_index < ITERS_PER_BATCH; i_index++) {
+				int sample_index = sample_distribution(generator);
 
-					for (int h_index = 0; h_index < (int)scope->existing_scope_histories.size(); h_index++) {
-						delete scope->existing_scope_histories[h_index];
-					}
-					scope->existing_scope_histories.clear();
-					scope->existing_index_histories.clear();
-					scope->existing_target_val_histories.clear();
-					for (int h_index = 0; h_index < (int)scope->explore_scope_histories.size(); h_index++) {
-						delete scope->explore_scope_histories[h_index];
-					}
-					scope->explore_scope_histories.clear();
-					scope->explore_index_histories.clear();
-					scope->explore_target_val_histories.clear();
-
-					scope->predict_is_init = true;
-				}
+				train_predict_helper(scope->predict_scope_histories[sample_index],
+									 scope->predict_index_histories[sample_index],
+									 scope->predict_is_existing_histories[sample_index],
+									 scope->predict_target_val_histories[sample_index],
+									 wrapper);
 			}
 		}
 	}

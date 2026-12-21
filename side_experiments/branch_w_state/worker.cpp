@@ -90,6 +90,10 @@ int main(int argc, char* argv[]) {
 		solution_wrapper->save(path, filename);
 	}
 
+	for (int s_index = 0; s_index < (int)solution_wrapper->solution->scopes.size(); s_index++) {
+		clean_scope(solution_wrapper->solution->scopes[s_index],
+					solution_wrapper);
+	}
 	solution_wrapper->clean_scopes();
 	solution_wrapper->save(path, filename);
 

@@ -19,7 +19,7 @@
 using namespace std;
 
 Scope::Scope() {
-	// do nothing
+	this->predict_index = 0;
 }
 
 Scope::~Scope() {
@@ -37,11 +37,8 @@ Scope::~Scope() {
 	 * - generic_action_nodes, generic_scope_nodes deleted in nodes
 	 */
 
-	for (int h_index = 0; h_index < (int)this->existing_scope_histories.size(); h_index++) {
-		delete this->existing_scope_histories[h_index];
-	}
-	for (int h_index = 0; h_index < (int)this->explore_scope_histories.size(); h_index++) {
-		delete this->explore_scope_histories[h_index];
+	for (int h_index = 0; h_index < (int)this->predict_scope_histories.size(); h_index++) {
+		delete this->predict_scope_histories[h_index];
 	}
 }
 
@@ -125,8 +122,7 @@ void Scope::copy_from(Scope* original,
 	this->predict_last_scores = original->predict_last_scores;
 	this->measure_last_scores = original->measure_last_scores;
 
-	this->predict_existing_num_samples = original->predict_existing_num_samples;
-	this->predict_explore_num_samples = original->predict_explore_num_samples;
+	this->predict_sum_samples = original->predict_sum_samples;
 }
 
 void Scope::save(ofstream& output_file) {
@@ -183,8 +179,11 @@ void Scope::save(ofstream& output_file) {
 		output_file << *it << endl;
 	}
 
-	output_file << this->predict_existing_num_samples << endl;
-	output_file << this->predict_explore_num_samples << endl;
+	if (this->predict_sum_samples >= BATCH_SIZE) {
+		output_file << this->predict_sum_samples << endl;
+	} else {
+		output_file << 0 << endl;
+	}
 }
 
 void Scope::load(ifstream& input_file,
@@ -321,13 +320,9 @@ void Scope::load(ifstream& input_file,
 		this->measure_last_scores.push_back(stod(score_line));
 	}
 
-	string predict_existing_num_samples_line;
-	getline(input_file, predict_existing_num_samples_line);
-	this->predict_existing_num_samples = stoi(predict_existing_num_samples_line);
-
-	string predict_explore_num_samples_line;
-	getline(input_file, predict_explore_num_samples_line);
-	this->predict_explore_num_samples = stoi(predict_explore_num_samples_line);
+	string predict_sum_samples_line;
+	getline(input_file, predict_sum_samples_line);
+	this->predict_sum_samples = stoi(predict_sum_samples_line);
 }
 
 void Scope::link(Solution* parent_solution) {

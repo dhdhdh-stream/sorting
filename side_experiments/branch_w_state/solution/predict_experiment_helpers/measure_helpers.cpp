@@ -228,13 +228,6 @@ void PredictExperiment::measure_backprop(double target_val,
 
 				delete this;
 
-				for (int s_index = 0; s_index < (int)wrapper->solution->scopes.size(); s_index++) {
-					if (wrapper->solution->scopes[s_index]->predict_is_init) {
-						clean_scope(wrapper->solution->scopes[s_index],
-									wrapper);
-					}
-				}
-
 				wrapper->experiment_iters[experiment_index]++;
 				if (wrapper->experiment_iters[experiment_index] >= EXPERIMENT_REFRESH_NUM_ITERS) {
 					for (int s_index = 0; s_index < (int)wrapper->solution->scopes.size(); s_index++) {

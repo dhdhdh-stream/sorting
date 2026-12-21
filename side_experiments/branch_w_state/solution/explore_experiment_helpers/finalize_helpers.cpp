@@ -655,8 +655,7 @@ void ExploreExperiment::add(SolutionWrapper* wrapper) {
 			new_scope->predict_last_scores = wrapper->solution->starting_scope->predict_last_scores;
 			new_scope->measure_last_scores = wrapper->solution->starting_scope->measure_last_scores;
 
-			new_scope->predict_existing_num_samples = 0;
-			new_scope->predict_explore_num_samples = 0;
+			new_scope->predict_sum_samples = 0;
 
 			wrapper->solution->starting_scope = new_scope;
 			wrapper->solution->starting_scope_num_improvements = 0;
