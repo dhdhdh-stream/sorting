@@ -26,6 +26,11 @@ class BranchNode : public AbstractNode {
 public:
 	Network* original_score_network;
 	Network* branch_score_network;
+	double constant;
+	/**
+	 * - do not vs. start score
+	 *   - weakens comparison as decision score gets taken by start score
+	 */
 
 	ScoreNetwork* branch_predict_network;
 	/**

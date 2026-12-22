@@ -53,6 +53,7 @@ void train_predict_helper(ScopeHistory* scope_history,
 									 scope_history->obs);
 
 		scope->start_score_network->activate(state);
+		double start_score = scope->start_score_network->output->acti_vals(0);
 
 		vector<TrainAbstractNodeHistory*> pre_train_node_histories;
 		for (int h_index = 0; h_index <= index; h_index++) {
@@ -122,7 +123,7 @@ void train_predict_helper(ScopeHistory* scope_history,
 		state_error.resize(NUM_STATES);
 		state_error.setConstant(0.0);
 
-		double improvement = target_val - scope_history->start_score;
+		double improvement = target_val - start_score;
 		scope->score_network->backprop(improvement,
 									   state_error);
 
@@ -191,6 +192,7 @@ void train_predict_helper(ScopeHistory* scope_history,
 									 scope_history->obs);
 
 		scope->start_score_network->activate(state);
+		double start_score = scope->start_score_network->output->acti_vals(0);
 
 		vector<TrainAbstractNodeHistory*> train_node_histories;
 		for (int h_index = 0; h_index < (int)scope_history->node_histories.size(); h_index++) {
@@ -206,7 +208,7 @@ void train_predict_helper(ScopeHistory* scope_history,
 		state_error.resize(NUM_STATES);
 		state_error.setConstant(0.0);
 
-		double improvement = target_val - scope_history->start_score;
+		double improvement = target_val - start_score;
 		scope->score_network->backprop(improvement,
 									   state_error);
 

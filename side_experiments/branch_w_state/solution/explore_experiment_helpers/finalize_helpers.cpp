@@ -421,6 +421,7 @@ void ExploreExperiment::add(SolutionWrapper* wrapper) {
 	this->existing_score_network = NULL;
 	new_branch_node->branch_score_network = this->new_score_network;
 	this->new_score_network = NULL;
+	new_branch_node->constant = this->constant;
 
 	new_branch_node->ramp = STARTING_RAMP;
 	new_branch_node->existing_sum_score = 0.0;

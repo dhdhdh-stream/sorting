@@ -87,7 +87,7 @@ void update_helper(ScopeHistory* scope_history,
 				if (branch_node_history->is_branch) {
 					branch_node->branch_score_network->activate(branch_node_history->state,
 																branch_node_history->obs);
-					double score_error = improvement - branch_node->branch_score_network->output->acti_vals(0);
+					double score_error = (target_val - branch_node->constant) - branch_node->branch_score_network->output->acti_vals(0);
 					branch_node->branch_score_network->backprop(score_error);
 
 					branch_node->branch_curr_num_instances++;
@@ -103,7 +103,7 @@ void update_helper(ScopeHistory* scope_history,
 				} else {
 					branch_node->original_score_network->activate(branch_node_history->state,
 																  branch_node_history->obs);
-					double score_error = improvement - branch_node->original_score_network->output->acti_vals(0);
+					double score_error = (target_val - branch_node->constant) - branch_node->original_score_network->output->acti_vals(0);
 					branch_node->original_score_network->backprop(score_error);
 
 					branch_node->original_curr_num_instances++;
