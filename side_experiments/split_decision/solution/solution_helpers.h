@@ -19,8 +19,6 @@ class ScopeNode;
 class Solution;
 class SolutionWrapper;
 
-void predict_helper(SolutionWrapper* wrapper);
-
 void create_experiment(ScopeHistory* scope_history,
 					   SolutionWrapper* wrapper);
 

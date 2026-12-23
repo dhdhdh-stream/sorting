@@ -21,8 +21,6 @@ void SolutionWrapper::init(vector<double> obs) {
 	this->curr_run_seed = xorshift(this->starting_run_seed);
 	#endif /* MDEBUG */
 
-	// temp
-	this->allow_predict = true;
 	this->in_predict = false;
 
 	this->states.push_back(Eigen::VectorXf());
@@ -66,34 +64,6 @@ pair<bool,int> SolutionWrapper::step(vector<double> obs) {
 				is_next,
 				this);
 		} else {
-			if (this->allow_predict
-					&& !this->in_predict) {
-				if (this->scope_histories.back()->scope->predict_is_init) {
-					if (distribution(generator) <= this->solution->predict_rate) {
-						uniform_int_distribution<int> predict_select_distribution(0, 4);
-						if (predict_select_distribution(generator) == 0) {
-							if (this->node_context.back() == NULL) {
-								if (distribution(generator) <= this->scope_histories.back()->scope->predict_rate) {
-									uniform_int_distribution<int> existing_distribution(0, 1);
-									if (existing_distribution(generator) != 0) {
-										predict_helper(this);
-										continue;
-									}
-								}
-							} else {
-								if (distribution(generator) <= this->node_context.back()->predict_rate) {
-									uniform_int_distribution<int> existing_distribution(0, 1);
-									if (existing_distribution(generator) != 0) {
-										predict_helper(this);
-										continue;
-									}
-								}
-							}
-						}
-					}
-				}
-			}
-
 			if (this->node_context.back() == NULL) {
 				if (this->scope_histories.size() == 1) {
 					is_next = true;

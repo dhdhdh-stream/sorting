@@ -51,12 +51,8 @@ public:
 	std::list<double> predict_last_scores;
 	std::list<double> measure_last_scores;
 
-	std::vector<ScopeHistory*> predict_scope_histories;
-	std::vector<int> predict_index_histories;
-	std::vector<bool> predict_is_existing_histories;
-	std::vector<double> predict_target_val_histories;
-	int predict_index;
-	int predict_sum_samples;
+	int predict_existing_sum_samples;
+	int predict_explore_sum_samples;
 
 	Scope();
 	~Scope();

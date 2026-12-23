@@ -59,7 +59,6 @@ public:
 	int experiment_index;
 	std::vector<std::map<AbstractExperiment*, AbstractExperimentHistory*>> experiment_histories;
 
-	bool allow_predict;
 	bool in_predict;
 
 	std::vector<ScopeHistory*> run_predict_scope_histories;

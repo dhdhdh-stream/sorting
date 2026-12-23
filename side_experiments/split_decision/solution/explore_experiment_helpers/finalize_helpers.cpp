@@ -36,8 +36,6 @@ void ExploreExperiment::add(SolutionWrapper* wrapper) {
 	ss << "sum_iters: " << wrapper->solution->sum_iters << "; ";
 	ss << "num_predict_hits: " << wrapper->num_predict_hits << "; ";
 	ss << "num_predict_misses: " << wrapper->num_predict_misses << "; ";
-	ss << "predict_score: " << wrapper->solution->predict_score << "; ";
-	ss << "non_predict_score: " << wrapper->solution->non_predict_score << "; ";
 	ss << "run_average_num_actions: " << wrapper->solution->run_average_num_actions << "; ";
 	ss << "predict_rate: " << wrapper->solution->predict_rate << "; ";
 	ss << "ExploreExperiment" << "; ";
@@ -657,7 +655,8 @@ void ExploreExperiment::add(SolutionWrapper* wrapper) {
 			new_scope->predict_last_scores = wrapper->solution->starting_scope->predict_last_scores;
 			new_scope->measure_last_scores = wrapper->solution->starting_scope->measure_last_scores;
 
-			new_scope->predict_sum_samples = 0;
+			new_scope->predict_existing_sum_samples = 0;
+			new_scope->predict_explore_sum_samples = 0;
 
 			wrapper->solution->starting_scope = new_scope;
 			wrapper->solution->starting_scope_num_improvements = 0;

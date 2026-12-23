@@ -34,16 +34,7 @@ void SolutionWrapper::experiment_init(vector<double> obs) {
 	uniform_int_distribution<int> experiment_distribution(0, DIVERSITY-1);
 	this->experiment_index = experiment_distribution(generator);
 
-	uniform_int_distribution<int> allow_predict_distribution(0, 1);
-	if (allow_predict_distribution(generator) == 0) {
-		this->allow_predict = true;
-	} else {
-		this->allow_predict = false;
-	}
 	this->in_predict = false;
-	/**
-	 * - need to predict on existing to become robust against predict
-	 */
 
 	this->states.push_back(Eigen::VectorXf());
 	this->states.back().resize(NUM_STATES);
@@ -99,76 +90,12 @@ pair<bool,int> SolutionWrapper::experiment_step(vector<double> obs) {
 				is_next,
 				this);
 		} else {
-			if (this->allow_predict
-					&& !this->in_predict) {
-				if (this->scope_histories.back()->scope->predict_is_init) {
-					if (distribution(generator) <= this->solution->predict_rate) {
-						uniform_int_distribution<int> predict_select_distribution(0, 4);
-						if (predict_select_distribution(generator) == 0) {
-							if (this->node_context.back() == NULL) {
-								if (distribution(generator) <= this->scope_histories.back()->scope->predict_rate) {
-									uniform_int_distribution<int> existing_distribution(0, 1);
-									if (existing_distribution(generator) != 0) {
-										if (!this->is_explore) {
-											this->run_predict_scope_histories.push_back(this->scope_histories.back());
-											this->run_predict_indexes.push_back(this->scope_histories.back()->node_histories.size()-1);
-											this->run_predict_is_existing.push_back(false);
-										}
-
-										predict_helper(this);
-										continue;
-									} else {
-										if (!this->is_explore) {
-											this->run_predict_scope_histories.push_back(this->scope_histories.back());
-											this->run_predict_indexes.push_back(this->scope_histories.back()->node_histories.size()-1);
-											this->run_predict_is_existing.push_back(true);
-										}
-									}
-								}
-							} else {
-								if (distribution(generator) <= this->node_context.back()->predict_rate) {
-									uniform_int_distribution<int> existing_distribution(0, 1);
-									if (existing_distribution(generator) != 0) {
-										if (!this->is_explore) {
-											this->run_predict_scope_histories.push_back(this->scope_histories.back());
-											this->run_predict_indexes.push_back(this->scope_histories.back()->node_histories.size()-1);
-											this->run_predict_is_existing.push_back(false);
-										}
-
-										predict_helper(this);
-										continue;
-									} else {
-										if (!this->is_explore) {
-											this->run_predict_scope_histories.push_back(this->scope_histories.back());
-											this->run_predict_indexes.push_back(this->scope_histories.back()->node_histories.size()-1);
-											this->run_predict_is_existing.push_back(true);
-										}
-									}
-								}
-							}
-						}
-					}
-				} else {
-					if (!this->is_explore) {
-						if (distribution(generator) <= this->solution->predict_rate) {
-							uniform_int_distribution<int> predict_select_distribution(0, 4);
-							if (predict_select_distribution(generator) == 0) {
-								if (this->node_context.back() == NULL) {
-									if (distribution(generator) <= this->scope_histories.back()->scope->predict_rate) {
-										this->run_predict_scope_histories.push_back(this->scope_histories.back());
-										this->run_predict_indexes.push_back(this->scope_histories.back()->node_histories.size()-1);
-										this->run_predict_is_existing.push_back(true);
-									}
-								} else {
-									if (distribution(generator) <= this->node_context.back()->predict_rate) {
-										this->run_predict_scope_histories.push_back(this->scope_histories.back());
-										this->run_predict_indexes.push_back(this->scope_histories.back()->node_histories.size()-1);
-										this->run_predict_is_existing.push_back(true);
-									}
-								}
-							}
-						}
-					}
+			if (!this->is_explore) {
+				uniform_int_distribution<int> predict_select_distribution(0, 19);
+				if (predict_select_distribution(generator) == 0) {
+					this->run_predict_scope_histories.push_back(this->scope_histories.back());
+					this->run_predict_indexes.push_back(this->scope_histories.back()->node_histories.size()-1);
+					this->run_predict_is_existing.push_back(true);
 				}
 			}
 
@@ -212,14 +139,8 @@ void SolutionWrapper::experiment_end(double result) {
 						 result);
 
 	if (!this->is_explore) {
-		if (this->allow_predict) {
-			this->solution->predict_score = 0.999*this->solution->predict_score + 0.001*result;
-		} else {
-			this->solution->non_predict_score = 0.999*this->solution->non_predict_score + 0.001*result;
-
-			this->solution->run_average_num_actions = 0.999*this->solution->run_average_num_actions + 0.001*this->num_actions;
-			this->solution->predict_rate = 1.0 / pow(this->solution->run_average_num_actions, 0.3);
-		}
+		this->solution->run_average_num_actions = 0.999*this->solution->run_average_num_actions + 0.001*this->num_actions;
+		this->solution->predict_rate = 1.0 / pow(this->solution->run_average_num_actions, 0.3);
 
 		/**
 		 * - training on explore significantly hurts results
@@ -234,10 +155,8 @@ void SolutionWrapper::experiment_end(double result) {
 	}
 
 	if (this->experiment_histories[this->experiment_index].size() == 0) {
-		if (!this->allow_predict) {
-			create_experiment(this->scope_histories[0],
-							  this);
-		}
+		create_experiment(this->scope_histories[0],
+						  this);
 	}
 
 	if (this->is_explore) {
