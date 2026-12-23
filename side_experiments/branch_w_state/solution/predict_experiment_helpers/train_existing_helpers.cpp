@@ -37,8 +37,6 @@ void PredictExperiment::train_existing_backprop(
 		PredictExperimentHistory* history,
 		SolutionWrapper* wrapper) {
 	for (int i_index = 0; i_index < (int)history->scope_histories.size(); i_index++) {
-		this->sum_start_scores += history->scope_histories[i_index]->start_score;
-
 		this->existing_state_histories.push_back(history->state_histories[i_index]);
 		this->existing_obs_histories.push_back(history->obs_histories[i_index]);
 		if (this->is_signal) {
@@ -47,12 +45,12 @@ void PredictExperiment::train_existing_backprop(
 			double improvement = target_val - history->scope_histories[i_index]->start_score;
 			this->existing_target_val_histories.push_back(improvement);
 		}
+
+		this->start_score_histories.push_back(history->scope_histories[i_index]->start_score);
 	}
 
 	this->state_iter++;
 	if (this->state_iter >= TRAIN_EXISTING_NUM_DATAPOINTS) {
-		this->constant = this->sum_start_scores / (double)this->existing_state_histories.size();
-
 		this->existing_score_network = new Network(NUM_STATES,
 												   wrapper->solution->num_obs);
 		double score_hidden_1_average_max_update = 0.0;
@@ -84,6 +82,31 @@ void PredictExperiment::train_existing_backprop(
 			}
 		}
 		if (predict_success) {
+			if (this->base_network != NULL) {
+				delete this->base_network;
+			}
+			this->base_network = new Network(NUM_STATES,
+											 this->existing_obs_histories[0].size());
+			double hidden_1_average_max_update = 0.0;
+			double hidden_2_average_max_update = 0.0;
+			double hidden_3_average_max_update = 0.0;
+			double output_average_max_update = 0.0;
+
+			uniform_int_distribution<int> sample_distribution(0, this->existing_obs_histories.size()-1);
+			for (int iter_index = 0; iter_index < TRAIN_EXISTING_ITERS; iter_index++) {
+				int rand_index = sample_distribution(generator);
+
+				this->base_network->activate(this->existing_state_histories[rand_index],
+											 this->existing_obs_histories[rand_index]);
+				double error = this->start_score_histories[rand_index] - this->base_network->output->acti_vals[0];
+				this->base_network->init_backprop(
+					error,
+					hidden_1_average_max_update,
+					hidden_2_average_max_update,
+					hidden_3_average_max_update,
+					output_average_max_update);
+			}
+
 			this->sum_vals = 0.0;
 
 			this->state = PREDICT_EXPERIMENT_STATE_MEASURE;

@@ -85,10 +85,15 @@ void update_helper(ScopeHistory* scope_history,
 				BranchNodeHistory* branch_node_history = (BranchNodeHistory*)scope_history->node_histories[h_index];
 
 				if (branch_node_history->is_branch) {
+					branch_node->base_network->activate(branch_node_history->state,
+														branch_node_history->obs);
 					branch_node->branch_score_network->activate(branch_node_history->state,
 																branch_node_history->obs);
-					double score_error = (target_val - branch_node->constant) - branch_node->branch_score_network->output->acti_vals(0);
-					branch_node->branch_score_network->backprop(score_error);
+					double error = target_val
+						- branch_node->base_network->output->acti_vals(0)
+						- branch_node->branch_score_network->output->acti_vals(0);
+					branch_node->base_network->backprop(error);
+					branch_node->branch_score_network->backprop(error);
 
 					branch_node->branch_curr_num_instances++;
 
@@ -101,10 +106,15 @@ void update_helper(ScopeHistory* scope_history,
 																		   improvement);
 					}
 				} else {
+					branch_node->base_network->activate(branch_node_history->state,
+														branch_node_history->obs);
 					branch_node->original_score_network->activate(branch_node_history->state,
 																  branch_node_history->obs);
-					double score_error = (target_val - branch_node->constant) - branch_node->original_score_network->output->acti_vals(0);
-					branch_node->original_score_network->backprop(score_error);
+					double error = target_val
+						- branch_node->base_network->output->acti_vals(0)
+						- branch_node->original_score_network->output->acti_vals(0);
+					branch_node->base_network->backprop(error);
+					branch_node->original_score_network->backprop(error);
 
 					branch_node->original_curr_num_instances++;
 
@@ -186,6 +196,16 @@ void update_helper(SolutionWrapper* wrapper,
 			case NODE_TYPE_BRANCH:
 				{
 					BranchNode* branch_node = (BranchNode*)it->second;
+
+					if (branch_node->original_curr_num_instances > 0
+							|| branch_node->branch_curr_num_instances > 0) {
+						branch_node->base_network->epoch_iter++;
+						if (branch_node->base_network->epoch_iter >= UPDATE_EPOCH_SIZE) {
+							branch_node->base_network->update(SCORE_UPDATE_LEARNING_RATE);
+
+							branch_node->base_network->epoch_iter = 0;
+						}
+					}
 
 					branch_node->original_average_instances_per_run = 0.999*branch_node->original_average_instances_per_run + 0.001*branch_node->original_curr_num_instances;
 					if (branch_node->original_curr_num_instances > 0) {

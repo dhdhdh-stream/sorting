@@ -35,9 +35,6 @@ const int EXPERIMENT_MAX_TRIES = 10;
 class ExploreExperimentHistory;
 class ExploreExperiment : public AbstractExperiment {
 public:
-	double sum_start_scores;
-	double constant;
-
 	std::vector<Eigen::VectorXf> existing_state_histories;
 	std::vector<std::vector<double>> existing_obs_histories;
 	std::vector<double> existing_target_val_histories;
@@ -56,7 +53,11 @@ public:
 	std::vector<std::vector<double>> new_obs_histories;
 	std::vector<double> new_target_val_histories;
 
+	std::vector<double> start_score_histories;
+
 	Network* new_score_network;
+
+	Network* base_network;
 
 	double sum_vals;
 

@@ -17,12 +17,11 @@ const int PREDICT_EXPERIMENT_STATE_MEASURE = 1;
 class PredictExperimentHistory;
 class PredictExperiment : public AbstractExperiment {
 public:
-	double sum_start_scores;
-	double constant;
-
 	std::vector<Eigen::VectorXf> existing_state_histories;
 	std::vector<std::vector<double>> existing_obs_histories;
 	std::vector<double> existing_target_val_histories;
+
+	std::vector<double> start_score_histories;
 
 	Network* existing_score_network;
 
@@ -30,6 +29,8 @@ public:
 	std::vector<int> best_indexes;
 
 	Network* new_score_network;
+
+	Network* base_network;
 
 	double sum_vals;
 

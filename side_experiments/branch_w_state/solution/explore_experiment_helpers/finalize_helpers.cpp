@@ -417,11 +417,12 @@ void ExploreExperiment::add(SolutionWrapper* wrapper) {
 	}
 	new_branch_node->ancestor_ids.push_back(this->node_context->id);
 
+	new_branch_node->base_network = this->base_network;
+	this->base_network = NULL;
 	new_branch_node->original_score_network = this->existing_score_network;
 	this->existing_score_network = NULL;
 	new_branch_node->branch_score_network = this->new_score_network;
 	this->new_score_network = NULL;
-	new_branch_node->constant = this->constant;
 
 	new_branch_node->ramp = STARTING_RAMP;
 	new_branch_node->existing_sum_score = 0.0;

@@ -43,6 +43,7 @@ PredictExperiment::PredictExperiment(SolutionWrapper* wrapper,
 
 	this->existing_score_network = NULL;
 	this->new_score_network = NULL;
+	this->base_network = NULL;
 
 	this->state = PREDICT_EXPERIMENT_STATE_TRAIN_EXISTING;
 	this->state_iter = 0;
@@ -110,6 +111,9 @@ PredictExperiment::~PredictExperiment() {
 	}
 	if (this->new_score_network != NULL) {
 		delete this->new_score_network;
+	}
+	if (this->base_network != NULL) {
+		delete this->base_network;
 	}
 }
 

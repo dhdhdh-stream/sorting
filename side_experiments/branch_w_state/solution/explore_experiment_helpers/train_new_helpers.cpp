@@ -282,6 +282,8 @@ void ExploreExperiment::train_new_backprop(
 					double improvement = target_val - history->scope_histories[i_index]->start_score;
 					this->new_target_val_histories.push_back(improvement);
 				}
+
+				this->start_score_histories.push_back(history->scope_histories[i_index]->start_score);
 			}
 
 			this->state_iter++;
@@ -404,6 +406,31 @@ void ExploreExperiment::train_new_backprop(
 					this->state_iter = 0;
 				}
 			} else if (this->state_iter == TRAIN_NEW_NUM_DATAPOINTS.back()) {
+				if (this->base_network != NULL) {
+					delete this->base_network;
+				}
+				this->base_network = new Network(NUM_STATES,
+												 this->new_obs_histories[0].size());
+				double hidden_1_average_max_update = 0.0;
+				double hidden_2_average_max_update = 0.0;
+				double hidden_3_average_max_update = 0.0;
+				double output_average_max_update = 0.0;
+
+				uniform_int_distribution<int> sample_distribution(0, this->new_obs_histories.size()-1);
+				for (int iter_index = 0; iter_index < TRAIN_EXISTING_ITERS; iter_index++) {
+					int rand_index = sample_distribution(generator);
+
+					this->base_network->activate(this->new_state_histories[rand_index],
+												 this->new_obs_histories[rand_index]);
+					double error = this->start_score_histories[rand_index] - this->base_network->output->acti_vals[0];
+					this->base_network->init_backprop(
+						error,
+						hidden_1_average_max_update,
+						hidden_2_average_max_update,
+						hidden_3_average_max_update,
+						output_average_max_update);
+				}
+
 				this->sum_vals = 0.0;
 
 				this->state = EXPLORE_EXPERIMENT_STATE_MEASURE;

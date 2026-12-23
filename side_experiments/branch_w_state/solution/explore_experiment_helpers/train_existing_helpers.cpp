@@ -31,8 +31,6 @@ void ExploreExperiment::train_existing_backprop(
 		ExploreExperimentHistory* history,
 		SolutionWrapper* wrapper) {
 	for (int i_index = 0; i_index < (int)history->scope_histories.size(); i_index++) {
-		this->sum_start_scores += history->scope_histories[i_index]->start_score;
-
 		this->existing_state_histories.push_back(history->state_histories[i_index]);
 		this->existing_obs_histories.push_back(history->obs_histories[i_index]);
 		if (this->is_signal) {
@@ -45,8 +43,6 @@ void ExploreExperiment::train_existing_backprop(
 
 	this->state_iter++;
 	if (this->state_iter >= TRAIN_EXISTING_NUM_DATAPOINTS) {
-		this->constant = this->sum_start_scores / (double)this->existing_state_histories.size();
-
 		this->existing_score_network = new Network(NUM_STATES,
 												   wrapper->solution->num_obs);
 		double score_hidden_1_average_max_update = 0.0;

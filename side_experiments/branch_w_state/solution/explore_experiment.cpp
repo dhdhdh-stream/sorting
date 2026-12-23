@@ -43,6 +43,7 @@ ExploreExperiment::ExploreExperiment(SolutionWrapper* wrapper,
 
 	this->existing_score_network = NULL;
 	this->new_score_network = NULL;
+	this->base_network = NULL;
 
 	this->try_iter = 0;
 
@@ -112,6 +113,9 @@ ExploreExperiment::~ExploreExperiment() {
 	}
 	if (this->new_score_network != NULL) {
 		delete this->new_score_network;
+	}
+	if (this->base_network != NULL) {
+		delete this->base_network;
 	}
 }
 

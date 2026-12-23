@@ -24,13 +24,15 @@ const int CONSEC_DEPRECATE_LIMIT = 4000;
 class BranchNodeHistory;
 class BranchNode : public AbstractNode {
 public:
+	Network* base_network;
+	/**
+	 * - separate network from scope start_score_network
+	 *   - scope start_score_network updates independently, which would negatively impact BranchNode networks
+	 *     - by taking BranchNode networks' impact, weakening them
+	 *   - whereas base_network updates with BranchNode networks
+	 */
 	Network* original_score_network;
 	Network* branch_score_network;
-	double constant;
-	/**
-	 * - do not vs. start score
-	 *   - weakens comparison as decision score gets taken by start score
-	 */
 
 	ScoreNetwork* branch_predict_network;
 	/**

@@ -28,7 +28,8 @@ public:
 	/**
 	 * - separate network from scope start_score_network
 	 *   - scope start_score_network updates independently, which would negatively impact BranchNode networks
-	 *     - whereas base_network updates with BranchNode networks
+	 *     - by taking BranchNode networks' impact, weakening them
+	 *   - whereas base_network updates with BranchNode networks
 	 */
 	Network* original_score_network;
 	Network* branch_score_network;
